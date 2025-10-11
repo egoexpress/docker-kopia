@@ -11,9 +11,17 @@ services:
       - start
       - --disable-csrf-token-checks
       - --insecure
-      - --address=0.0.0.0:51515
+      - --address=${IP_ADDRESS}
+      - --server-username=${SERVER_USERNAME}
+      - --server-password=${SERVER_PASSWORD}
+      - --tls-cert-file=${TLS_CERT}
+      - --tls-key-file=${TLS_KEY}
+
     environment:
       TZ: Europe/Berlin
+      KOPIA_PASSWORD: ${KOPIA_PASSWORD}
+      USER: ${KOPIA_USER}
+
     volumes:
       - config:/app/config
       - cache:/app/cache
